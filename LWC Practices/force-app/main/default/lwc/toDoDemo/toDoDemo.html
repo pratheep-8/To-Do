@@ -1,0 +1,30 @@
+<template>
+    <lightning-card title="TO-DO List">
+        <template lwc:if={todoTasksAvailable}>
+        <template for:each={todoTasks} for:item="item">
+            <div key={item.TaskId} class="slds-grid">
+                <div class="slds-p-arounf_medium slds-col whenTask">
+                    {item.TaskName}
+                </div>
+                <div class="slds-p-arounf_medium slds-col whenTask">
+                <lightning-button-icon icon-name="utility:delete" name ={item.TaskId} variant="container" onclick={handleRemoveTask}></lightning-button-icon>
+                </div>
+            </div>
+        </template>
+        </template>
+        <template lwc:else>
+            <div class="noTask">
+            You Have No Tasks to Display
+            </div>
+        </template>
+        <div class="slds-p-around_medium">
+            <lightning-input label="Enter the Task" value={newTask} onchange={handleTaskChange}>
+
+            </lightning-input>
+        </div>
+
+        <div class="slds-p-around_medium">
+            <lightning-button label="Add" variant="brand" onclick={handleAddTask}></lightning-button>
+        </div>
+    </lightning-card>
+</template>

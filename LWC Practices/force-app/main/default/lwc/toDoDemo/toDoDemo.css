@@ -1,0 +1,16 @@
+:host{
+    background-color:white;
+    text-align:center;
+    font-weight:bold;
+
+}
+.noTask{
+    background-color:rgb(218, 165, 144);
+    padding:20px;
+    color:red;
+}
+.whenTask{
+    background-color:snow;
+    color:blue;
+
+}
